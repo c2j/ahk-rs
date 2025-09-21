@@ -1,0 +1,10 @@
+[package]
+name = "cgevent_test"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[dependencies]
+core-graphics = "0.24"
+core-foundation = "0.10"

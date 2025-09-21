@@ -1,0 +1,19 @@
+[package]
+name = "ahk_core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Core lexer, parser, and VM for AHK-RS"
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+nom.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+ahk_builtin = { path = "../ahk_builtin" }
+ahk_platform = { path = "../ahk_platform" }

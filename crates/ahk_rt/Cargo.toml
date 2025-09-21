@@ -1,0 +1,26 @@
+[package]
+name = "ahk_rt"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Embeddable runtime API for AHK-RS"
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+ahk_core = { path = "../ahk_core" }
+ahk_platform = { path = "../ahk_platform" }
+thiserror.workspace = true
+tracing.workspace = true
+
+[features]
+default = []
+async = ["tokio"]
+
+[dependencies.tokio]
+workspace = true
+optional = true

@@ -1,0 +1,71 @@
+[workspace]
+members = [
+    "crates/ahk_core",
+    "crates/ahk_platform", 
+    "crates/ahk_builtin",
+    "crates/ahk_rt",
+    "crates/ahk_cli",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.78"
+authors = ["AHK-RS Contributors"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/your-org/ahk-rs"
+homepage = "https://github.com/your-org/ahk-rs"
+description = "Cross-platform AutoHotkey implementation in Rust"
+keywords = ["autohotkey", "automation", "hotkey", "cross-platform"]
+categories = ["command-line-utilities", "os", "api-bindings"]
+
+[workspace.dependencies]
+# Core dependencies
+nom = "7.1"
+thiserror = "1.0"
+anyhow = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Platform-specific dependencies (moved to individual crates)
+# Windows
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_Threading",
+    "Win32_System_LibraryLoader",
+] }
+
+# Linux
+xcb = "1.4"
+x11 = { version = "2.21", features = ["xlib", "xtest"] }
+
+# macOS
+core-graphics = "0.24"
+core-foundation = "0.10"
+cocoa = "0.25"
+objc = "0.2"
+accessibility = "0.2"
+accessibility-sys = "0.2"
+
+# Async support
+tokio = { version = "1.0", features = ["full"] }
+
+# CLI
+clap = { version = "4.4", features = ["derive"] }
+
+# Development dependencies
+[workspace.dev-dependencies]
+criterion = "0.5"
+proptest = "1.4"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[profile.dev]
+debug = true
